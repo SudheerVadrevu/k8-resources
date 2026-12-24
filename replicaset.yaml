@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: replicakilabels
+  labels: # ee labels replica lo mandatory ga ivale
+    sudheer: wasteboy
+    vineela: worstgirl
+spec:
+  replicas: 3 # how many pods we want to create
+  selector:  # pyina ichina labels mandatory ga ivali ikkada
+    matchLabels:
+      sudheer: wasteboy
+      vineela: worstgirl
+  template:  # Ikkada nunchi pod start avuthundhi. pod is subset of replicas
+    metadata:
+      labels:
+        sudheer: wasteboy
+        vineela: worstgirl
+    spec:
+      containers:
+      - name: replicakicontainer
+        image: nginx
+
