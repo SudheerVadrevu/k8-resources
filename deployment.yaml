@@ -1,0 +1,22 @@
+apiversion: apps/v1
+kind: Deployment
+metadata:
+  name: deploymentkabap
+  labels:
+    sundar: pichi
+    sushi: bar 
+spec:
+  replicas: 3
+  selectors:
+    matchLabels:
+      sundar: pichi
+      sushi: bar 
+    template:
+      metadata:
+        labels:
+          sundar: pichi
+          sushi: bar
+      spec:
+        containers:
+        - name: deploypod
+          image: nginx:1.30.9-perl
