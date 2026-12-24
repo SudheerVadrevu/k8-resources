@@ -19,5 +19,5 @@ spec:
     spec:
       containers:
       - name: replicakicontainer
-        image: nginx:stable-trixie-perl
+        image: nginx:stable-perl
 
