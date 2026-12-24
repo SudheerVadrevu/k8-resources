@@ -11,12 +11,12 @@ spec:
     matchLabels:
       sundar: pichi
       sushi: bar 
-    template:
-      metadata:
-        labels:
-          sundar: pichi
-          sushi: bar
-      spec:
-        containers:
-        - name: deploypod
-          image: nginx:1.30.9-perl
+  template:
+    metadata:
+      labels:
+        sundar: pichi
+        sushi: bar
+    spec:
+      containers:
+      - name: deploypod
+        image: nginx:1.30.9-perl
