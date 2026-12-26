@@ -6,7 +6,7 @@ metadata:
     sundar: pichi
     sushi: bar 
 spec:
-  replicas: 3
+  replicas: 9
   selector:
     matchLabels:
       sundar: pichi
