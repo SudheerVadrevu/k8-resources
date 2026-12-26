@@ -1,0 +1,55 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: backend
+  namespace: expense
+data:
+   DB_HOST: mysql # this name was given in mysql service
+   
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: expense
+  labels:
+    Project: expense
+    component: backend
+    tier: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      Project: expense
+      component: backend
+      tier: backend
+  template:
+    metadata:
+      labels:
+        Project: expense
+        component: backend
+        tier: backend
+    spec:
+      containers:
+      - name: backend
+        image: sudheer1995/newbackend
+        envFrom:
+        - configMapRef:
+          name: backend
+  
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: expense
+spec:
+  selector:
+    Project: expense
+    component: backend
+    tier: backend
+  ports:
+    - protocol: TCP
+      port: 8080 # idhi mana service port
+      targetPort: 8080 # target port 
+      #type: illa type emi ivaka pothey adhe cluster IP ane thesukuntundhi
+
