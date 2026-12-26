@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  labels:
+    Project: expense
+    component: mysql
+    tier: mysql
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      Project: expense
+      component: mysql
+      tier: mysql
+  template:
+    metadata:
+      labels:
+        Project: expense
+        component: mysql
+        tier: mysql
+    spec:
+      containers:
+      - name: mysql
+        image: sudheer1995/newmysql
