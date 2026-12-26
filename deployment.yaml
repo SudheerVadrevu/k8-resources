@@ -19,4 +19,4 @@ spec:
     spec:
       containers:
       - name: deploypod
-        image: nginx:1.30.9-perl
+        image: nginx
