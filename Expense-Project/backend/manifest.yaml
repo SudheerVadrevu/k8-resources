@@ -5,8 +5,8 @@ metadata:
   namespace: expense
 data:
   DB_HOST: mysql # this name was given in mysql service
+---
    
-
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -36,7 +36,7 @@ spec:
         envFrom:
         - configMapRef:
           name: backend
-  
+---  
 apiVersion: v1
 kind: Service
 metadata:
