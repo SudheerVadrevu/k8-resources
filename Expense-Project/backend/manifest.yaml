@@ -1,4 +1,4 @@
-kind: ConfigMap
+kind: ConfigMap # kubernetes lo sequential ga create avuthundhi
 apiVersion: v1
 metadata:
   name: backend
