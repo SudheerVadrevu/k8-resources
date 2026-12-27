@@ -24,7 +24,7 @@ spec:
       containers:
       - name: mysql
         image: sudheer1995/newmysql
-  
+---  
 apiVersion: v1
 kind: Service
 metadata:
