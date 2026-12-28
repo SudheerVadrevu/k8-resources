@@ -146,7 +146,7 @@ spec:
     tier: frontend
   ports:
   - protocol: TCP
-    port: 8080 # idhi mana service port
+    port: 80 # idhi mana service port
     targetPort: 8080 # target port 
       #type: illa type emi ivaka pothey adhe cluster IP ane thesukuntundhi
 
