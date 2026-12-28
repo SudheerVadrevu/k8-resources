@@ -1,0 +1,55 @@
+# kind: ConfigMap # kubernetes lo sequential ga create avuthundhi
+# apiVersion: v1
+# metadata:
+#   name: backend
+#   namespace: expense
+# data:
+#   DB_HOST: mysql # this name was given in mysql service
+---
+   
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: expense
+  labels:
+    Project: expense
+    component: frontend
+    tier: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      Project: expense
+      component: frontend
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        Project: expense
+        component: frontend
+        tier: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: sudheer1995/newfrontend
+        # envFrom:
+        # - configMapRef:
+        #     name: backend
+---  
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: expense
+spec:
+  selector:
+    Project: expense
+    component: frontend
+    tier: frontend
+  ports:
+  - protocol: TCP
+    port: 80 # idhi mana service port
+    targetPort: 80 # target port 
+      #type: illa type emi ivaka pothey adhe cluster IP ane thesukuntundhi
+
