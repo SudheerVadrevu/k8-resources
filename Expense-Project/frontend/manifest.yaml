@@ -139,6 +139,7 @@ metadata:
   name: frontend
   namespace: expense
 spec:
+  type: LoadBalancer
   selector:
     Project: expense
     component: frontend
