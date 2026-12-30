@@ -37,10 +37,10 @@ spec:
   - name: nginxstatic
     image: nginx
     volumeMounts:
-    - name: defaultnginx
+    - name: nginx
       mountPath: /usr/share/nginx/html
   volumes:
-  - name: PersistentVolume
+  - name: persistentvolume
     persistentVolumeClaim:
       claimName: ebs-claim
 # ee pod ye user tho run avuthundhi? rootuser so in LoadBalancer 80 port will be okay
