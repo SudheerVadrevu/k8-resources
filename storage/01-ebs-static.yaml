@@ -30,8 +30,8 @@ kind: Pod
 metadata:
   name: volumekipod
   labels:
-    sudheer: "good-boy"
-    project: "expense"
+    sudheer: goodboy
+    project: expense
 spec:
   containers:
   - name: nginx-static
@@ -52,8 +52,8 @@ metadata:
 spec:
   type: LoadBalancer
   selector:
-    sudheer: "good-boy"
-    project: "expense"
+    sudheer: goodboy
+    project: expense
   ports:
     - protocol: TCP
       port: 80 # idhi mana service port
