@@ -34,7 +34,7 @@ metadata:
     project: expense
 spec:
   containers:
-  - name: nginx-static
+  - name: nginxstatic
     image: nginx
     volumeMounts:
     - name: defaultnginx
