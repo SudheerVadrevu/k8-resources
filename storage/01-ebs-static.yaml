@@ -10,7 +10,7 @@ spec:
   csi:
     driver: ebs.csi.aws.com
     fsType: ext4
-    volumeHandle: vol-0ab4ec390034ee4e2
+    volumeHandle: vol-0d1a678a4609d907b
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
