@@ -5,3 +5,7 @@ metadata:
 provisioner: ebs.csi.aws.com
 reclaimPolicy: Retain
 volumeBindingMode: WaitForFirstConsumer
+
+# this is adminstrator task
+# administrator oka storage class anedhi create chesadu mee project kosam so meeru deni yekkada ayina use 
+# chesukovachu
