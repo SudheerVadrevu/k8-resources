@@ -3,4 +3,5 @@ kind: StorageClass
 metadata:
   name: first-dyamic
 provisioner: ebs.csi.aws.com
+reclaimPolicy: Retain
 volumeBindingMode: WaitForFirstConsumer
