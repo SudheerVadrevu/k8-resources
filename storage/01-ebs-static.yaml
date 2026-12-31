@@ -12,19 +12,19 @@ spec:
     fsType: ext4
     volumeHandle: vol-0d1a678a4609d907b
 ---
-# apiVersion: v1
-# kind: PersistentVolumeClaim
-# metadata:
-#   name: ebs-claim
-# spec:
-#   storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
-#   volumeName: ebs-static # Ye volume name nuvu Persistent volume lo ichavo adhe ivali
-#   accessModes:
-#     - ReadWriteOnce
-#   resources:
-#     requests:
-#       storage: 5Gi
-# ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ebs-claim
+spec:
+  storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
+  volumeName: ebs-static # Ye volume name nuvu Persistent volume lo ichavo adhe ivali
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
 # apiVersion: v1
 # kind: Pod
 # metadata:
