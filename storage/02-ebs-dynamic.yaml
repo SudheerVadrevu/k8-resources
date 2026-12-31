@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dynamic-claim
+spec:
+  storageClassName: "first-dyamic"
+  accessModes:
+    - ReadWriteOnce # this means avaro single person matrame access cheyagalru ee server ni
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dynamickipod
+  labels:
+    sudheer: goodboy
+    project: expense
+spec:
+  containers:
+  - name: nginxstatic
+    image: nginx
+    volumeMounts:
+    - name: persistentvolume
+      mountPath: /usr/share/nginx/html
+  volumes:
+  - name: persistentvolume
+    persistentVolumeClaim:
+      claimName: dynamic-claim
+# ee pod ye user tho run avuthundhi? rootuser so in LoadBalancer 80 port will be okay
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: podkiservice
+spec:
+  type: LoadBalancer
+  selector:
+    sudheer: goodboy
+    project: expense
+  ports:
+    - protocol: TCP
+      port: 80 # idhi mana service port
+      targetPort: 80 # target port 
+      #type: illa type emi ivaka pothey adhe cluster IP ane thesukuntundhi
