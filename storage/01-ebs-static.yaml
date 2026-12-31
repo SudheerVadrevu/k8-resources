@@ -12,54 +12,54 @@ spec:
     fsType: ext4
     volumeHandle: vol-0d1a678a4609d907b
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: ebs-claim
-spec:
-  storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
-  volumeName: ebs-static # Ye volume name nuvu Persistent volume lo ichavo adhe ivali
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 5Gi
----
-apiVersion: v1
-kind: Pod
-metadata:
-  name: volumekipod
-  labels:
-    sudheer: goodboy
-    project: expense
-spec:
-  containers:
-  - name: nginxstatic
-    image: nginx
-    volumeMounts:
-    - name: persistentvolume
-      mountPath: /usr/share/nginx/html
-  nodeSelector:
-    topology.kubernetes.io/zone: us-east-1d
-  volumes:
-  - name: persistentvolume
-    persistentVolumeClaim:
-      claimName: ebs-claim
-# ee pod ye user tho run avuthundhi? rootuser so in LoadBalancer 80 port will be okay
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: podkiservice
-spec:
-  type: LoadBalancer
-  selector:
-    sudheer: goodboy
-    project: expense
-  ports:
-    - protocol: TCP
-      port: 80 # idhi mana service port
-      targetPort: 80 # target port 
-      #type: illa type emi ivaka pothey adhe cluster IP ane thesukuntundhi
+# apiVersion: v1
+# kind: PersistentVolumeClaim
+# metadata:
+#   name: ebs-claim
+# spec:
+#   storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
+#   volumeName: ebs-static # Ye volume name nuvu Persistent volume lo ichavo adhe ivali
+#   accessModes:
+#     - ReadWriteOnce
+#   resources:
+#     requests:
+#       storage: 5Gi
+# ---
+# apiVersion: v1
+# kind: Pod
+# metadata:
+#   name: volumekipod
+#   labels:
+#     sudheer: goodboy
+#     project: expense
+# spec:
+#   containers:
+#   - name: nginxstatic
+#     image: nginx
+#     volumeMounts:
+#     - name: persistentvolume
+#       mountPath: /usr/share/nginx/html
+#   nodeSelector:
+#     topology.kubernetes.io/zone: us-east-1d
+#   volumes:
+#   - name: persistentvolume
+#     persistentVolumeClaim:
+#       claimName: ebs-claim
+# # ee pod ye user tho run avuthundhi? rootuser so in LoadBalancer 80 port will be okay
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: podkiservice
+# spec:
+#   type: LoadBalancer
+#   selector:
+#     sudheer: goodboy
+#     project: expense
+#   ports:
+#     - protocol: TCP
+#       port: 80 # idhi mana service port
+#       targetPort: 80 # target port 
+#       #type: illa type emi ivaka pothey adhe cluster IP ane thesukuntundhi
 
 
